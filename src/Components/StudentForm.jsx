@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import styles from "./StudentForm.module.css";
 
-const StudentForm = ({ student, setStudent }) => {
+const StudentForm = ({ student, setStudent, search, setSearch }) => {
   const [id, setId] = useState(1);
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
@@ -10,19 +10,24 @@ const StudentForm = ({ student, setStudent }) => {
 
   const addStudent = (e) => {
     e.preventDefault();
-    const newStudent = {
-      id: id,
-      firstName,
-      lastName,
-      age,
-      status,
-    };
-    setId(id + 1);
-    setStudent([...student, newStudent]);
-    setFirstName("");
-    setLastName("");
-    setAge("");
-    setStatus("");
+    if (firstName == "" || lastName == "" || age == "" || status == "") {
+      alert("fill all the details");
+    } else {
+      const newStudent = {
+        id: id,
+        firstName,
+        lastName,
+        age,
+        status,
+      };
+      setId(id + 1);
+      setStudent([...student, newStudent]);
+      setFirstName("");
+      setLastName("");
+      setAge("");
+      setStatus("");
+      setSearch("");
+    }
   };
   return (
     <>
@@ -82,6 +87,22 @@ const StudentForm = ({ student, setStudent }) => {
             </button>
           </div>
         </form>
+        <div className="input-group mb-3">
+          <span
+            className="input-group-text bg-info"
+            id="inputGroup-sizing-default"
+          >
+            Search Students
+          </span>
+          <input
+            type="text"
+            className="form-control  shadow-none"
+            aria-label="Sizing example input"
+            aria-describedby="inputGroup-sizing-default"
+            value={search}
+            onChange={(e) => setSearch(e.target.value)}
+          />
+        </div>
       </div>
     </>
   );

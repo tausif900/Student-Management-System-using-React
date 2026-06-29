@@ -1,6 +1,6 @@
 import React from "react";
 
-const StudentList = ({ student, setStudent }) => {
+const StudentList = ({ student, setStudent, search }) => {
   if (student.length === 0) {
     return <p className="text-center fs-5">Add Students..</p>;
   }
@@ -8,6 +8,14 @@ const StudentList = ({ student, setStudent }) => {
   const deleteStudent = (id) => {
     setStudent(student.filter((s) => s.id != id));
   };
+
+  const searchStudent = student.filter((s) => {
+    return s.firstName.toLowerCase().includes(search.toLowerCase());
+  });
+
+  if (!searchStudent.length) {
+    return <h3 className="text-center">No Student Found!</h3>
+  }
 
   return (
     <div
@@ -38,7 +46,7 @@ const StudentList = ({ student, setStudent }) => {
           </tr>
         </thead>
         <tbody>
-          {student.map((s) => (
+          {searchStudent.map((s) => (
             <tr key={s.id}>
               <th scope="row" className="text-center text-info-emphasis">
                 {s.id}
